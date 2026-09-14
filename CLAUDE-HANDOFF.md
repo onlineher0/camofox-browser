@@ -1,3 +1,11 @@
+## 14 September 2026 - Railway repair verified
+
+**No action needed for the reported build failure.** Source commit `b71101ca9a7b31ee09fcfb371f4f0fb3566cd754` is on `origin/master`. Railway deployment `21f3427d-1ec4-4872-8d07-f8bd5163d43b` completed with status `SUCCESS`. Runtime logs show Node `v22.23.2`, Camoufox launched and the browser pre-warmed. The public `/health` returned HTTP 200 with `ok`, `browserConnected` and `browserRunning` true, and zero consecutive failures.
+
+The successful deployment used the checked-in build watch paths. This follow-up changes only the handoff, so it should not start another container build. The prior failure remains in Railway history as evidence; it is not the current deployment.
+
+**Checks and limitations:** The real Railway Linux build passed `npm ci --omit=dev`, browser installation, image export and startup. This supersedes the earlier lack of a local Docker test. Local lockfile validation and an independent focused review passed; Spark was unavailable due to quota. The install reported 13 dependency advisories (5 moderate, 8 high); no dependency upgrade or `audit fix --force` was performed as part of this focused build repair. Dependency maintenance is a separate follow-up, not an unresolved instance of this build failure.
+
 ## 14 September 2026 - Railway native dependency build repair
 
 The documentation-only checkpoint `deb1c119` triggered Railway build `4fb552b8-296f-47b3-94e6-90c69def2b62`, which failed before deployment. The previous deployment `6144613e-56bc-41d3-bed1-9bb741a913ea` remained active; its public `/health` returned HTTP 200 with the browser connected during diagnosis.
