@@ -1,3 +1,15 @@
+## 14 September 2026 - Railway native dependency build repair
+
+The documentation-only checkpoint `deb1c119` triggered Railway build `4fb552b8-296f-47b3-94e6-90c69def2b62`, which failed before deployment. The previous deployment `6144613e-56bc-41d3-bed1-9bb741a913ea` remained active; its public `/health` returned HTTP 200 with the browser connected during diagnosis.
+
+**Cause:** The old Docker build ignored the committed npm lockfile and installed dependencies under Node 20.20.2. `language-tags@2.1.0` requires Node 22+, and `better-sqlite3` could not find a Node 20 prebuilt binary. Its compilation fallback failed because `make` was missing.
+
+**Files and behaviour:** `Dockerfile` now uses `node:22-bookworm-slim`, adds `make` and `g++` alongside the existing Python package, copies `package-lock.json`, and uses `npm ci --omit=dev`. `railway.json` watches all actual container inputs, including itself and a future `.dockerignore`, so documentation-only updates can skip rebuilding. Browser assets, service routes and startup command are preserved.
+
+**Checks:** Dependency engine constraints and lockfile reviewed; `npm ci --omit=dev --ignore-scripts --dry-run` passed locally on Node 24. Independent focused Codex review completed with no required change. GPT-5.3-Codex-Spark was attempted but did not review: its quota was exhausted, with reset reported for 19 September. Docker is not installed locally, so no local Linux container build is claimed. The following push should trigger Railway; final build, health and remote status must be checked before calling the repair deployed.
+
+**Status/next step:** Commit and push this repair on `master`, verify Railway deployment and `/health`, then add the measured result here. Preserve the previous working deployment until the replacement is healthy. No billing, credentials, service count or paid data settings were changed.
+
 # camofox-browser - Claude handoff
 
 ## 14 September 2026 - Repository checkpoint

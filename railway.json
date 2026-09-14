@@ -1,0 +1,14 @@
+{
+  "$schema": "https://railway.com/railway.schema.json",
+  "build": {
+    "watchPatterns": [
+      "/Dockerfile",
+      "/.dockerignore",
+      "/package.json",
+      "/package-lock.json",
+      "/server.js",
+      "/lib/**",
+      "/railway.json"
+    ]
+  }
+}

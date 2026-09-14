@@ -1,4 +1,4 @@
-FROM node:20-slim
+FROM node:22-bookworm-slim
 
 # Pinned Camoufox version for reproducible builds
 # Update these when upgrading Camoufox
@@ -33,6 +33,9 @@ RUN apt-get update && apt-get install -y \
     unzip \
     # yt-dlp runtime dependency
     python3-minimal \
+    # Native addon fallback when a prebuilt binary is unavailable
+    make \
+    g++ \
     && rm -rf /var/lib/apt/lists/*
 
 # Install yt-dlp for YouTube transcript extraction (no browser needed)
@@ -52,8 +55,8 @@ RUN mkdir -p /root/.cache/camoufox \
 
 WORKDIR /app
 
-COPY package.json ./
-RUN npm install --production
+COPY package.json package-lock.json ./
+RUN npm ci --omit=dev
 
 COPY server.js ./
 COPY lib/ ./lib/
