@@ -160,3 +160,7 @@ OpenClaw's skill-scanner flags plugins that have `process.env` + network calls (
 - When adding new features that need env vars or subprocesses, put that code in a `lib/` module and import the result into `server.js`
 
 This was broken in 1.3.0 when the YouTube transcript feature added `child_process` + `process.env` directly to `server.js`, and fixed in 1.3.1.
+
+## Handoff
+
+Read [CLAUDE-HANDOFF.md](CLAUDE-HANDOFF.md) for the latest repository checkpoint and remaining work. Update this Markdown handoff after each batch of changes.
